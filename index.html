@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Top IAs Generativas 2025 — Lista ampliada</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --panel:#121a2b;
+      --muted:#8aa0c5;
+      --card:#0f172a;
+      --accent:#22d3ee;
+      --accent-2:#60a5fa;
+      --text:#e5ecff;
+      --border:#1f2a44;
+      --success:#22c55e;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 800px at 10% -10%, #1f2a44 0%, transparent 60%), var(--bg);
+      color:var(--text);
+      line-height:1.4;
+    }
+    header{
+      position:sticky; top:0; z-index:20;
+      backdrop-filter: blur(8px);
+      background: linear-gradient(180deg, rgba(11,18,32,.9) 0%, rgba(11,18,32,.6) 100%);
+      border-bottom:1px solid var(--border);
+    }
+    .wrap{max-width:1200px; margin:0 auto; padding:16px 20px}
+    h1{margin:0; font-weight:800; letter-spacing:.2px; font-size:clamp(1.15rem, 3.6vw, 1.6rem)}
+    .sub{color:var(--muted); margin-top:6px; font-size:.98rem}
+
+    .toolbar{
+      display:grid; gap:12px;
+      grid-template-columns: 1fr;
+      align-items:end; margin-top:14px
+    }
+    .control{display:flex; flex-direction:column; gap:6px; min-width:0}
+    label{font-size:.85rem; color:var(--muted)}
+    select, input[type="search"]{
+      background:var(--panel); color:var(--text);
+      border:1px solid var(--border); border-radius:10px;
+      padding:10px 12px; outline:none; width:100%
+    }
+    .btn{
+      border:1px solid var(--border);
+      background:linear-gradient(180deg, var(--panel), #0d1629);
+      color:var(--text); border-radius:12px; padding:10px 14px;
+      cursor:pointer; font-weight:600; transition:.2s transform, .2s box-shadow;
+      display:inline-flex; align-items:center; justify-content:center; gap:8px
+    }
+    .btn:hover{transform:translateY(-1px); box-shadow:0 8px 24px rgba(96,165,250,.12)}
+    .btn-accent{background:linear-gradient(90deg, var(--accent), var(--accent-2)); color:#0b1220; border:0}
+    .btn-print{background:linear-gradient(180deg, #0f1c34, #0a1428)}
+    .chips{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
+    .chip{
+      padding:6px 10px; border-radius:999px; border:1px solid var(--border);
+      color:var(--muted); font-size:.8rem
+    }
+
+    /* Barra de acciones del header (responsive) */
+    .actions-bar{display:flex; gap:10px; margin-top:10px; flex-wrap:wrap}
+    .actions-bar .btn{flex:1 1 180px; min-width:0}
+    @media(min-width:640px){ .actions-bar .btn{flex:0 0 auto} }
+
+    main{max-width:1200px; margin:18px auto 80px; padding:0 20px}
+    .grid{display:grid; gap:14px; grid-template-columns: repeat(1, minmax(0, 1fr))}
+    @media(min-width:720px){ .grid{grid-template-columns: repeat(2, minmax(0, 1fr))} }
+    @media(min-width:1024px){ .grid{grid-template-columns: repeat(3, minmax(0, 1fr))} }
+
+    /* Breakpoints para toolbar */
+    @media(min-width:640px){ .toolbar{ grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+    @media(min-width:900px){ .toolbar{ grid-template-columns: repeat(3, minmax(0, 1fr)) } }
+    @media(min-width:1200px){ .toolbar{ grid-template-columns: 1.2fr 1fr 1fr 1fr 1fr } }
+
+    .card{
+      background:linear-gradient(180deg, var(--card), #0b1326);
+      border:1px solid var(--border); border-radius:16px; padding:14px
+    }
+    .card h3{margin:0 0 6px 0; font-size:1.05rem}
+    .meta{display:flex; gap:8px; flex-wrap:wrap; margin:8px 0 10px 0}
+    .pill{font-size:.78rem; padding:6px 10px; border:1px solid var(--border); border-radius:999px; color:var(--muted)}
+    .rating{font-weight:700; color:#fbbf24}
+    .purpose{color:var(--muted); font-size:.9rem; margin-top:8px; min-height:44px}
+    .actions{display:flex; gap:10px; margin-top:12px}
+    .link{font-size:.88rem; text-decoration:none}
+    .link:hover{text-decoration:underline}
+
+    .results-head{display:flex; align-items:center; justify-content:space-between; margin:16px 0 8px 0}
+    .results-head .count{color:var(--muted); font-size:.9rem}
+
+    footer{max-width:1200px; margin:0 auto 40px; padding:0 20px; color:var(--muted); font-size:.85rem}
+
+    /* Print */
+    @media print{
+      header, .toolbar, .actions, .chips{display:none}
+      body{background:white; color:black}
+      .card{break-inside:avoid; border:1px solid #ddd; background:white}
+      .wrap, main, footer{max-width:100%; padding:0; margin:0}
+      .grid{grid-template-columns: repeat(2, 1fr)}
+      a{color:black; text-decoration:underline}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Mejores IAs Generativas del Mundo en 2025 — Lista ampliada</h1>
+      <div class="sub">Explora por categoría, licencia y ranking. Exporta a PDF con un clic.</div>
+
+      <div class="toolbar">
+        <div class="control">
+          <label for="q">Buscar</label>
+          <input id="q" type="search" placeholder="Nombre, propósito o sitio"/>
+        </div>
+        <div class="control">
+          <label for="cat">Categoría</label>
+          <select id="cat">
+            <option value="all">Todas</option>
+            <option value="Escritura y Creación de Contenido">Escritura y Creación de Contenido</option>
+            <option value="Educación y Ayuda Estudiantil">Educación y Ayuda Estudiantil</option>
+            <option value="Código y Herramientas para Desarrolladores">Código y Herramientas para Desarrolladores</option>
+            <option value="Productividad y Gestión de Tareas">Productividad y Gestión de Tareas</option>
+            <option value="Imágenes y Diseño">Imágenes y Diseño</option>
+            <option value="Video y Audio">Video y Audio</option>
+            <option value="Chatbots y Asistentes AI">Chatbots y Asistentes AI</option>
+            <option value="Marketing y SEO">Marketing y SEO</option>
+            <option value="No Code y Automatización">No Code y Automatización</option>
+            <option value="Investigación, Legal y Misceláneos">Investigación, Legal y Misceláneos</option>
+          </select>
+        </div>
+        <div class="control">
+          <label for="license">Tipo de licencia</label>
+          <select id="license">
+            <option value="all">Todas</option>
+            <option value="Free">Free</option>
+            <option value="Freemium">Freemium</option>
+            <option value="Paid">Paid</option>
+          </select>
+        </div>
+        <div class="control">
+          <label for="minrating">Ranking mínimo</label>
+          <select id="minrating">
+            <option value="0">Todas</option>
+            <option value="5">5 estrellas</option>
+            <option value="4">4 estrellas o más</option>
+          </select>
+        </div>
+        <div class="control">
+          <label for="sort">Ordenar</label>
+          <select id="sort">
+            <option value="rank_desc">Mejor ranking</option>
+            <option value="name_asc">Nombre A a Z</option>
+            <option value="name_desc">Nombre Z a A</option>
+            <option value="license_asc">Licencia</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="chips" id="activeChips"></div>
+
+      <div class="actions-bar">
+        <button class="btn btn-accent" id="btnApply">Aplicar filtros</button>
+        <button class="btn" id="btnClear">Limpiar filtros</button>
+        <button class="btn btn-print" id="btnPrint">Imprimir en PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="results-head">
+      <div class="count" id="count"></div>
+    </div>
+    <section class="grid" id="grid"></section>
+  </main>
+
+  <footer>
+    Curaduría de utilidad y experiencia. Este listado no implica patrocinio. Revisa siempre términos de uso y privacidad de cada herramienta.
+  </footer>
+
+  <script>
+    // Dataset ampliado
+    const data = [
+      // 1 Escritura
+      {name:"PerfectEssayWriter.ai", rating:5, license:"Freemium", category:"Escritura y Creación de Contenido", purpose:"Generación de ensayos y contenido para escritura académica y creativa.", url:"https://www.perfectessaywriter.ai/"},
+      {name:"Jasper", rating:4, license:"Paid", category:"Escritura y Creación de Contenido", purpose:"Asistente de escritura para marketing y blogs.", url:"https://www.jasper.ai/"},
+      {name:"Copy.ai", rating:4, license:"Freemium", category:"Escritura y Creación de Contenido", purpose:"Copywriting para anuncios, redes y productos.", url:"https://www.copy.ai/"},
+      {name:"Writesonic", rating:4, license:"Freemium", category:"Escritura y Creación de Contenido", purpose:"Contenido para blogs, anuncios y SEO.", url:"https://writesonic.com/"},
+      {name:"Sudowrite", rating:4, license:"Paid", category:"Escritura y Creación de Contenido", purpose:"Escritura creativa y ficción.", url:"https://www.sudowrite.com/"},
+      {name:"Quillbot", rating:4, license:"Freemium", category:"Escritura y Creación de Contenido", purpose:"Paráfrasis y corrección gramatical.", url:"https://quillbot.com/"},
+      {name:"Grammarly", rating:5, license:"Freemium", category:"Escritura y Creación de Contenido", purpose:"Mejora de escritura y proofreading.", url:"https://www.grammarly.com/"},
+      {name:"INK", rating:4, license:"Freemium", category:"Escritura y Creación de Contenido", purpose:"SEO y generación de contenido.", url:"https://inkforall.com/"},
+      {name:"Scalenut", rating:4, license:"Paid", category:"Escritura y Creación de Contenido", purpose:"Planificación y creación de contenido.", url:"https://www.scalenut.com/"},
+      {name:"AI Dungeon", rating:4, license:"Freemium", category:"Escritura y Creación de Contenido", purpose:"Narrativa interactiva generada por IA.", url:"https://aidungeon.com/"},
+      {name:"Rytr", rating:4, license:"Freemium", category:"Escritura y Creación de Contenido", purpose:"Generación rápida de textos y copies.", url:"https://rytr.me/"},
+      {name:"Anyword", rating:4, license:"Paid", category:"Escritura y Creación de Contenido", purpose:"Copies orientados a conversión con predicción.", url:"https://anyword.com/"},
+      {name:"Wordtune", rating:4, license:"Freemium", category:"Escritura y Creación de Contenido", purpose:"Reescritura y tono.", url:"https://www.wordtune.com/"},
+      {name:"HyperWrite", rating:4, license:"Freemium", category:"Escritura y Creación de Contenido", purpose:"Asistente de escritura y navegación.", url:"https://www.hyperwriteai.com/"},
+      {name:"Typeface", rating:4, license:"Paid", category:"Escritura y Creación de Contenido", purpose:"Contenido de marca a escala.", url:"https://www.typeface.ai/"},
+      // 2 Educación
+      {name:"MyEssayWriter.ai", rating:4, license:"Freemium", category:"Educación y Ayuda Estudiantil", purpose:"Apoyo en ensayos académicos.", url:"https://www.myessaywriter.ai/"},
+      {name:"EssayService.ai", rating:4, license:"Freemium", category:"Educación y Ayuda Estudiantil", purpose:"Asistencia de escritura para estudiantes.", url:"https://www.essayservice.ai/"},
+      {name:"FreeEssayWriter.ai", rating:4, license:"Free", category:"Educación y Ayuda Estudiantil", purpose:"Generador de ensayos gratuito.", url:"https://www.freeessaywriter.ai/"},
+      {name:"Khanmigo", rating:5, license:"Free", category:"Educación y Ayuda Estudiantil", purpose:"Tutor para aprendizaje interactivo.", url:"https://www.khanmigo.ai/"},
+      {name:"Socratic", rating:4, license:"Free", category:"Educación y Ayuda Estudiantil", purpose:"Ayudante de tareas con explicaciones.", url:"https://socratic.org/"},
+      {name:"Otter.ai", rating:4, license:"Freemium", category:"Educación y Ayuda Estudiantil", purpose:"Transcripción para notas de clase.", url:"https://otter.ai/"},
+      {name:"Caktus.ai", rating:4, license:"Paid", category:"Educación y Ayuda Estudiantil", purpose:"Estudio para ensayos y quizzes.", url:"https://caktus.ai/"},
+      {name:"Tome", rating:4, license:"Freemium", category:"Educación y Ayuda Estudiantil", purpose:"Presentaciones con IA.", url:"https://tome.app/"},
+      {name:"Elicit", rating:4, license:"Free", category:"Educación y Ayuda Estudiantil", purpose:"Asistente de investigación académica.", url:"https://elicit.com/"},
+      {name:"AskYourPDF", rating:4, license:"Freemium", category:"Educación y Ayuda Estudiantil", purpose:"Consulta y resumen de PDFs.", url:"https://askyourpdf.com/"},
+      {name:"Photomath", rating:4, license:"Freemium", category:"Educación y Ayuda Estudiantil", purpose:"Resolución guiada de problemas matemáticos.", url:"https://photomath.com/"},
+      {name:"Wolfram|Alpha", rating:5, license:"Freemium", category:"Educación y Ayuda Estudiantil", purpose:"Motor de conocimiento computacional.", url:"https://www.wolframalpha.com/"},
+      {name:"Quizlet Q-Chat", rating:4, license:"Freemium", category:"Educación y Ayuda Estudiantil", purpose:"Práctica y tutoría conversacional.", url:"https://quizlet.com/"},
+      {name:"MagicSchool AI", rating:4, license:"Freemium", category:"Educación y Ayuda Estudiantil", purpose:"Herramientas para docentes con IA.", url:"https://www.magicschool.ai/"},
+      {name:"Diffit", rating:4, license:"Freemium", category:"Educación y Ayuda Estudiantil", purpose:"Adaptación de textos por nivel de lectura.", url:"https://www.dif.fit/"},
+      // 3 Código
+      {name:"GitHub Copilot", rating:5, license:"Paid", category:"Código y Herramientas para Desarrolladores", purpose:"Sugerencias de código en tiempo real.", url:"https://github.com/features/copilot"},
+      {name:"Codeium", rating:4, license:"Free", category:"Código y Herramientas para Desarrolladores", purpose:"Asistente de codificación gratuito.", url:"https://www.codeium.com/"},
+      {name:"Replit Ghostwriter", rating:4, license:"Paid", category:"Código y Herramientas para Desarrolladores", purpose:"Generación de código en Replit.", url:"https://replit.com/ai"},
+      {name:"Mutable.ai", rating:4, license:"Freemium", category:"Código y Herramientas para Desarrolladores", purpose:"Edición y documentación de código.", url:"https://mutable.ai/"},
+      {name:"Tabnine", rating:4, license:"Freemium", category:"Código y Herramientas para Desarrolladores", purpose:"Autocompletado de código generativo.", url:"https://www.tabnine.com/"},
+      {name:"AskCodi", rating:4, license:"Paid", category:"Código y Herramientas para Desarrolladores", purpose:"Consultas y generación de código.", url:"https://www.askcodi.com/"},
+      {name:"Mintlify", rating:4, license:"Free", category:"Código y Herramientas para Desarrolladores", purpose:"Documentación para código.", url:"https://mintlify.com/"},
+      {name:"ExplainDev", rating:4, license:"Freemium", category:"Código y Herramientas para Desarrolladores", purpose:"Explicador de snippets.", url:"https://www.explain.dev/"},
+      {name:"AI2sql", rating:4, license:"Paid", category:"Código y Herramientas para Desarrolladores", purpose:"Lenguaje natural a SQL.", url:"https://ai2sql.io/"},
+      {name:"Blackbox AI", rating:4, license:"Freemium", category:"Código y Herramientas para Desarrolladores", purpose:"Búsqueda y extracción de código.", url:"https://www.blackbox.ai/"},
+      {name:"Amazon CodeWhisperer", rating:4, license:"Freemium", category:"Código y Herramientas para Desarrolladores", purpose:"Sugerencias de código multi lenguaje.", url:"https://aws.amazon.com/codewhisperer/"},
+      {name:"Sourcegraph Cody", rating:4, license:"Freemium", category:"Código y Herramientas para Desarrolladores", purpose:"IA para navegar repos y PRs.", url:"https://sourcegraph.com/cody"},
+      {name:"Cursor", rating:4, license:"Freemium", category:"Código y Herramientas para Desarrolladores", purpose:"Editor con chat para programar.", url:"https://www.cursor.com/"},
+      {name:"Continue.dev", rating:4, license:"Free", category:"Código y Herramientas para Desarrolladores", purpose:"Copiloto open source para VS Code.", url:"https://continue.dev/"},
+      {name:"Google Gemini Code Assist", rating:4, license:"Paid", category:"Código y Herramientas para Desarrolladores", purpose:"Asistente de código integrado en Google.", url:"https://cloud.google.com/gemini/docs/code-assist"},
+      // 4 Productividad
+      {name:"Notion AI", rating:5, license:"Freemium", category:"Productividad y Gestión de Tareas", purpose:"Notas y organización con IA.", url:"https://www.notion.com/"},
+      {name:"ClickUp AI", rating:4, license:"Freemium", category:"Productividad y Gestión de Tareas", purpose:"Automatización de tareas.", url:"https://clickup.com/"},
+      {name:"Motion", rating:4, license:"Paid", category:"Productividad y Gestión de Tareas", purpose:"Programación y calendario.", url:"https://usemotion.com/"},
+      {name:"Mem.ai", rating:4, license:"Freemium", category:"Productividad y Gestión de Tareas", purpose:"Base de conocimiento y notas.", url:"https://mem.ai/"},
+      {name:"Supernormal", rating:4, license:"Freemium", category:"Productividad y Gestión de Tareas", purpose:"Notas y resúmenes de reuniones.", url:"https://www.supernormal.com/"},
+      {name:"Fireflies.ai", rating:4, license:"Freemium", category:"Productividad y Gestión de Tareas", purpose:"Transcripción e insights de reuniones.", url:"https://fireflies.ai/"},
+      {name:"Taskade AI", rating:4, license:"Free", category:"Productividad y Gestión de Tareas", purpose:"Listas colaborativas.", url:"https://www.taskade.com/"},
+      {name:"Bardeen", rating:4, license:"Free", category:"Productividad y Gestión de Tareas", purpose:"Automatización de workflows.", url:"https://www.bardeen.ai/"},
+      {name:"Folk.ai", rating:4, license:"Paid", category:"Productividad y Gestión de Tareas", purpose:"Gestión de contactos y CRM.", url:"https://www.folk.app/"},
+      {name:"Claude", rating:5, license:"Freemium", category:"Productividad y Gestión de Tareas", purpose:"Asistente para tareas productivas.", url:"https://claude.ai/"},
+      {name:"Microsoft Copilot 365", rating:5, license:"Paid", category:"Productividad y Gestión de Tareas", purpose:"Asistente integrado en suite Microsoft.", url:"https://www.microsoft.com/"},
+      {name:"Google Gemini for Workspace", rating:4, license:"Paid", category:"Productividad y Gestión de Tareas", purpose:"IA integrada en Gmail, Docs y más.", url:"https://workspace.google.com/"},
+      {name:"Coda AI", rating:4, license:"Freemium", category:"Productividad y Gestión de Tareas", purpose:"Documentos vivos con IA.", url:"https://coda.io/"},
+      {name:"Asana Intelligence", rating:4, license:"Paid", category:"Productividad y Gestión de Tareas", purpose:"Gestión de proyectos con IA.", url:"https://asana.com/"},
+      {name:"Superhuman AI", rating:4, license:"Paid", category:"Productividad y Gestión de Tareas", purpose:"Email con IA para velocidad.", url:"https://superhuman.com/"},
+      // 5 Imágenes y diseño
+      {name:"Midjourney", rating:5, license:"Paid", category:"Imágenes y Diseño", purpose:"Generación de imágenes artísticas.", url:"https://www.midjourney.com/"},
+      {name:"DALL-E 3", rating:5, license:"Freemium", category:"Imágenes y Diseño", purpose:"Imágenes de alta resolución.", url:"https://openai.com/index/dall-e-3/"},
+      {name:"Leonardo.ai", rating:4, license:"Freemium", category:"Imágenes y Diseño", purpose:"Generador de arte e imágenes.", url:"https://leonardo.ai/"},
+      {name:"Canva AI", rating:4, license:"Freemium", category:"Imágenes y Diseño", purpose:"Diseño gráfico con IA.", url:"https://www.canva.com/"},
+      {name:"Runway ML", rating:4, license:"Freemium", category:"Imágenes y Diseño", purpose:"Edición de imágenes y video.", url:"https://runwayml.com/"},
+      {name:"PhotoRoom", rating:4, license:"Freemium", category:"Imágenes y Diseño", purpose:"Remoción de fondos en fotos.", url:"https://www.photoroom.com/"},
+      {name:"Cleanup.pictures", rating:4, license:"Free", category:"Imágenes y Diseño", purpose:"Eliminación de objetos.", url:"https://cleanup.pictures/"},
+      {name:"Remove.bg", rating:4, license:"Freemium", category:"Imágenes y Diseño", purpose:"Removedor de fondos.", url:"https://www.remove.bg/"},
+      {name:"DeepArt", rating:4, license:"Paid", category:"Imágenes y Diseño", purpose:"Transferencia de estilos.", url:"https://www.deeparteffects.com/"},
+      {name:"Picsart AI", rating:4, license:"Freemium", category:"Imágenes y Diseño", purpose:"Edición y generación de fotos.", url:"https://picsart.com/"},
+      {name:"Adobe Firefly", rating:5, license:"Freemium", category:"Imágenes y Diseño", purpose:"Generación y edición con modelos de Adobe.", url:"https://www.adobe.com/sensei/generative-ai/firefly.html"},
+      {name:"Stable Diffusion (Web UIs)", rating:4, license:"Free", category:"Imágenes y Diseño", purpose:"Generación abierta basada en difusión.", url:"https://stability.ai/"},
+      {name:"Playground AI", rating:4, license:"Freemium", category:"Imágenes y Diseño", purpose:"Generación accesible y remix.", url:"https://playground.com/"},
+      {name:"Ideogram", rating:4, license:"Freemium", category:"Imágenes y Diseño", purpose:"Imágenes con tipografía coherente.", url:"https://ideogram.ai/"},
+      {name:"Figma AI", rating:4, license:"Freemium", category:"Imágenes y Diseño", purpose:"Asistencias para diseño de interfaces.", url:"https://www.figma.com/"},
+      // 6 Video y audio
+      {name:"Descript", rating:5, license:"Freemium", category:"Video y Audio", purpose:"Edición de video y audio con texto.", url:"https://www.descript.com/"},
+      {name:"Runway Gen-2", rating:4, license:"Freemium", category:"Video y Audio", purpose:"Generación de video desde texto.", url:"https://runwayml.com/research/gen-2"},
+      {name:"Pictory", rating:4, license:"Paid", category:"Video y Audio", purpose:"Creación de video desde guiones.", url:"https://pictory.ai/"},
+      {name:"Lumen5", rating:4, license:"Freemium", category:"Video y Audio", purpose:"Conversión de texto a video.", url:"https://lumen5.com/"},
+      {name:"Synthesia", rating:4, license:"Paid", category:"Video y Audio", purpose:"Videos con avatares.", url:"https://www.synthesia.io/"},
+      {name:"HeyGen", rating:4, license:"Paid", category:"Video y Audio", purpose:"Personalización de video con avatares.", url:"https://www.heygen.com/"},
+      {name:"Cleanvoice", rating:4, license:"Freemium", category:"Video y Audio", purpose:"Limpieza de audio para podcasts.", url:"https://cleanvoice.ai/"},
+      {name:"Murf.ai", rating:4, license:"Paid", category:"Video y Audio", purpose:"Generación de narraciones.", url:"https://murf.ai/"},
+      {name:"ElevenLabs", rating:5, license:"Freemium", category:"Video y Audio", purpose:"Text to speech y clonación de voz.", url:"https://elevenlabs.io/"},
+      {name:"Voicemod", rating:4, license:"Freemium", category:"Video y Audio", purpose:"Cambiador de voz en tiempo real.", url:"https://www.voicemod.net/"},
+      {name:"CapCut", rating:4, license:"Freemium", category:"Video y Audio", purpose:"Edición rápida y plantillas con IA.", url:"https://www.capcut.com/"},
+      {name:"Veed.io", rating:4, license:"Freemium", category:"Video y Audio", purpose:"Edición online y subtitulado automático.", url:"https://www.veed.io/"},
+      {name:"Opus Clip", rating:4, license:"Freemium", category:"Video y Audio", purpose:"Recortes inteligentes de videos largos.", url:"https://www.opus.pro/"},
+      {name:"Topaz Video AI", rating:4, license:"Paid", category:"Video y Audio", purpose:"Super resolución y mejora de video.", url:"https://www.topazlabs.com/topaz-video-ai"},
+      {name:"Podcastle", rating:4, license:"Freemium", category:"Video y Audio", purpose:"Suite para podcasting con IA.", url:"https://podcastle.ai/"},
+      // 7 Chatbots
+      {name:"ChatGPT", rating:5, license:"Freemium", category:"Chatbots y Asistentes AI", purpose:"Chatbot general para tareas y conversaciones.", url:"https://chatgpt.com/"},
+      {name:"Bing Copilot", rating:4, license:"Free", category:"Chatbots y Asistentes AI", purpose:"Asistente de búsqueda y chat.", url:"https://copilot.microsoft.com/"},
+      {name:"Claude", rating:5, license:"Freemium", category:"Chatbots y Asistentes AI", purpose:"Conversacional centrado en seguridad.", url:"https://claude.ai/"},
+      {name:"Pi.ai", rating:4, license:"Free", category:"Chatbots y Asistentes AI", purpose:"Compañero personal.", url:"https://pi.ai/"},
+      {name:"YouChat", rating:4, license:"Free", category:"Chatbots y Asistentes AI", purpose:"Chat basado en búsqueda.", url:"https://you.com/"},
+      {name:"Perplexity.ai", rating:5, license:"Free", category:"Chatbots y Asistentes AI", purpose:"Investigación y preguntas y respuestas.", url:"https://www.perplexity.ai/"},
+      {name:"Replika", rating:4, license:"Freemium", category:"Chatbots y Asistentes AI", purpose:"Soporte emocional.", url:"https://replika.com/"},
+      {name:"Kuki AI", rating:4, license:"Free", category:"Chatbots y Asistentes AI", purpose:"Chat conversacional.", url:"https://www.kuki.ai/"},
+      {name:"Botpress", rating:4, license:"Freemium", category:"Chatbots y Asistentes AI", purpose:"Construcción de chatbots personalizados.", url:"https://botpress.com/"},
+      {name:"Tidio AI", rating:4, license:"Freemium", category:"Chatbots y Asistentes AI", purpose:"Atención al cliente.", url:"https://www.tidio.com/"},
+      {name:"Poe", rating:4, license:"Freemium", category:"Chatbots y Asistentes AI", purpose:"Meta plataforma con múltiples modelos.", url:"https://poe.com/"},
+      {name:"Character.ai", rating:4, license:"Freemium", category:"Chatbots y Asistentes AI", purpose:"Personajes conversacionales.", url:"https://character.ai/"},
+      {name:"HuggingChat", rating:4, license:"Free", category:"Chatbots y Asistentes AI", purpose:"Interfaz abierta basada en modelos open.", url:"https://huggingface.co/chat/"},
+      {name:"Meta AI", rating:4, license:"Free", category:"Chatbots y Asistentes AI", purpose:"Asistente integrado en ecosistema Meta.", url:"https://ai.meta.com/"},
+      {name:"Mistral Le Chat", rating:4, license:"Free", category:"Chatbots y Asistentes AI", purpose:"Interfaz ligera con modelos Mistral.", url:"https://chat.mistral.ai/"},
+      // 8 Marketing
+      {name:"Surfer SEO", rating:4, license:"Paid", category:"Marketing y SEO", purpose:"Optimización SEO.", url:"https://surferseo.com/"},
+      {name:"Frase.io", rating:4, license:"Freemium", category:"Marketing y SEO", purpose:"Investigación de contenido y SEO.", url:"https://frase.io/"},
+      {name:"GrowthBar", rating:4, license:"Paid", category:"Marketing y SEO", purpose:"Palabras clave y SEO.", url:"https://www.growthbarseo.com/"},
+      {name:"MarketMuse", rating:4, license:"Paid", category:"Marketing y SEO", purpose:"Planificación de contenido.", url:"https://www.marketmuse.com/"},
+      {name:"NeuralText", rating:4, license:"Freemium", category:"Marketing y SEO", purpose:"Texto para marketing.", url:"https://neuraltext.com/"},
+      {name:"Writesonic", rating:4, license:"Freemium", category:"Marketing y SEO", purpose:"Copy para marketing.", url:"https://writesonic.com/"},
+      {name:"AdCreative.ai", rating:4, license:"Paid", category:"Marketing y SEO", purpose:"Creatividades para anuncios.", url:"https://www.adcreative.ai/"},
+      {name:"CopySmith", rating:4, license:"Paid", category:"Marketing y SEO", purpose:"Copywriting para e commerce.", url:"https://copysmith.ai/"},
+      {name:"Zyro AI", rating:4, license:"Paid", category:"Marketing y SEO", purpose:"Sitios con contenido asistido.", url:"https://hostinger.com/website-builder"},
+      {name:"Smartwriter", rating:4, license:"Paid", category:"Marketing y SEO", purpose:"Emails personalizados de outreach.", url:"https://www.smartwriter.ai/"},
+      {name:"Clearscope", rating:4, license:"Paid", category:"Marketing y SEO", purpose:"Optimización de contenido por intención.", url:"https://www.clearscope.io/"},
+      {name:"Semrush AI", rating:4, license:"Paid", category:"Marketing y SEO", purpose:"Suite SEO con asistentes de IA.", url:"https://www.semrush.com/"},
+      {name:"Ahrefs (AI features)", rating:4, license:"Paid", category:"Marketing y SEO", purpose:"Análisis SEO con funciones asistidas.", url:"https://ahrefs.com/"},
+      {name:"Ocoya", rating:4, license:"Freemium", category:"Marketing y SEO", purpose:"Social media + generación de copies.", url:"https://www.ocoya.com/"},
+      {name:"Predis.ai", rating:4, license:"Freemium", category:"Marketing y SEO", purpose:"Creativos para redes desde prompts.", url:"https://predis.ai/"},
+      // 9 No Code
+      {name:"Zapier AI", rating:4, license:"Freemium", category:"No Code y Automatización", purpose:"Automatización de workflows con IA.", url:"https://zapier.com/ai"},
+      {name:"Bubble", rating:4, license:"Freemium", category:"No Code y Automatización", purpose:"Apps no code con IA.", url:"https://bubble.io/"},
+      {name:"Glide", rating:4, license:"Freemium", category:"No Code y Automatización", purpose:"Creador de apps móviles.", url:"https://www.glideapps.com/"},
+      {name:"Parabola", rating:4, license:"Freemium", category:"No Code y Automatización", purpose:"Automatización de datos.", url:"https://parabola.io/"},
+      {name:"Peltarion", rating:4, license:"Paid", category:"No Code y Automatización", purpose:"Despliegue de modelos sin código.", url:"https://peltarion.com/"},
+      {name:"Tally", rating:4, license:"Free", category:"No Code y Automatización", purpose:"Formularios con IA.", url:"https://tally.so/"},
+      {name:"Landbot", rating:4, license:"Freemium", category:"No Code y Automatización", purpose:"Chatbots no code.", url:"https://landbot.io/"},
+      {name:"Voiceflow", rating:4, license:"Freemium", category:"No Code y Automatización", purpose:"Diseño de apps de voz.", url:"https://www.voiceflow.com/"},
+      {name:"Levity", rating:4, license:"Paid", category:"No Code y Automatización", purpose:"IA para procesos empresariales.", url:"https://levity.ai/"},
+      {name:"Airtable AI", rating:4, license:"Freemium", category:"No Code y Automatización", purpose:"Automatización en bases de datos.", url:"https://www.airtable.com/"},
+      {name:"Make (Integromat)", rating:4, license:"Freemium", category:"No Code y Automatización", purpose:"Automatización visual avanzada.", url:"https://www.make.com/"},
+      {name:"n8n", rating:4, license:"Free", category:"No Code y Automatización", purpose:"Automatización open source.", url:"https://n8n.io/"},
+      {name:"IFTTT", rating:3, license:"Freemium", category:"No Code y Automatización", purpose:"Conexiones sencillas entre apps.", url:"https://ifttt.com/"},
+      {name:"Microsoft Power Automate", rating:4, license:"Paid", category:"No Code y Automatización", purpose:"Automatización low code empresarial.", url:"https://powerautomate.microsoft.com/"},
+      {name:"Softr", rating:4, license:"Freemium", category:"No Code y Automatización", purpose:"Apps web desde Airtable/DBs.", url:"https://www.softr.io/"},
+      // 10 Investigación
+      {name:"Humata.ai", rating:4, license:"Freemium", category:"Investigación, Legal y Misceláneos", purpose:"Análisis y consulta de documentos.", url:"https://www.humata.ai/"},
+      {name:"Casetext", rating:4, license:"Paid", category:"Investigación, Legal y Misceláneos", purpose:"Investigación legal.", url:"https://casetext.com/"},
+      {name:"Spellbook", rating:4, license:"Paid", category:"Investigación, Legal y Misceláneos", purpose:"Redacción de contratos.", url:"https://www.spellbook.legal/"},
+      {name:"Genei", rating:4, license:"Freemium", category:"Investigación, Legal y Misceláneos", purpose:"Resumen de investigación.", url:"https://www.genei.io/"},
+      {name:"Consensus.app", rating:4, license:"Free", category:"Investigación, Legal y Misceláneos", purpose:"Búsqueda basada en evidencia.", url:"https://consensus.app/"},
+      {name:"AI Lawyer", rating:4, license:"Free", category:"Investigación, Legal y Misceláneos", purpose:"Asesoría legal generativa.", url:"https://ailawyer.pro/"},
+      {name:"DoNotPay", rating:4, license:"Paid", category:"Investigación, Legal y Misceláneos", purpose:"Automatización de tareas legales.", url:"https://donotpay.com/"},
+      {name:"Scribe AI", rating:4, license:"Freemium", category:"Investigación, Legal y Misceláneos", purpose:"Documentación de procesos.", url:"https://scribehow.com/"},
+      {name:"Liner", rating:4, license:"Freemium", category:"Investigación, Legal y Misceláneos", purpose:"Notas para investigación.", url:"https://getliner.com/"},
+      {name:"Mindgrasp", rating:4, license:"Freemium", category:"Investigación, Legal y Misceláneos", purpose:"Resumen de contenido para estudio.", url:"https://www.mindgrasp.ai/"},
+      {name:"Scite Assistant", rating:4, license:"Freemium", category:"Investigación, Legal y Misceláneos", purpose:"Citas inteligentes y verificación.", url:"https://scite.ai/"},
+      {name:"Semantic Scholar", rating:4, license:"Free", category:"Investigación, Legal y Misceláneos", purpose:"Exploración de papers con IA.", url:"https://www.semanticscholar.org/"},
+      {name:"Connected Papers", rating:4, license:"Freemium", category:"Investigación, Legal y Misceláneos", purpose:"Mapas de literatura científica.", url:"https://www.connectedpapers.com/"},
+      {name:"Harvey AI", rating:4, license:"Paid", category:"Investigación, Legal y Misceláneos", purpose:"Asistente legal para firmas de abogados.", url:"https://www.harvey.ai/"},
+      {name:"Scholarcy", rating:4, license:"Freemium", category:"Investigación, Legal y Misceláneos", purpose:"Resúmenes estructurados de papers.", url:"https://www.scholarcy.com/"}
+    ];
+
+    const grid = document.getElementById('grid');
+    const count = document.getElementById('count');
+    const q = document.getElementById('q');
+    const cat = document.getElementById('cat');
+    const license = document.getElementById('license');
+    const minrating = document.getElementById('minrating');
+    const sort = document.getElementById('sort');
+    const btnApply = document.getElementById('btnApply');
+    const btnClear = document.getElementById('btnClear');
+    const btnPrint = document.getElementById('btnPrint');
+    const chips = document.getElementById('activeChips');
+
+    btnPrint.addEventListener('click', () => window.print());
+
+    btnClear.addEventListener('click', () => {
+      q.value = '';
+      cat.value = 'all';
+      license.value = 'all';
+      minrating.value = '0';
+      sort.value = 'rank_desc';
+      render();
+    });
+
+    btnApply.addEventListener('click', render);
+    q.addEventListener('keydown', e => { if(e.key === 'Enter'){ render(); }});
+
+    function getFilters(){
+      return {
+        q: q.value.trim().toLowerCase(),
+        cat: cat.value,
+        license: license.value,
+        minrating: parseInt(minrating.value,10),
+        sort: sort.value
+      }
+    }
+
+    function applyFilters(items, f){
+      let out = items.filter(it => {
+        const matchesQ = f.q === '' || [it.name, it.purpose, it.url, it.category].join(' ').toLowerCase().includes(f.q);
+        const matchesCat = f.cat === 'all' || it.category === f.cat;
+        const matchesLic = f.license === 'all' || it.license === f.license;
+        const matchesRating = it.rating >= f.minrating;
+        return matchesQ && matchesCat && matchesLic && matchesRating;
+      });
+
+      // Sort
+      out.sort((a,b) => {
+        switch(f.sort){
+          case 'name_asc': return a.name.localeCompare(b.name);
+          case 'name_desc': return b.name.localeCompare(a.name);
+          case 'license_asc': return a.license.localeCompare(b.license) || b.rating - a.rating || a.name.localeCompare(b.name);
+          default: return b.rating - a.rating || a.name.localeCompare(b.name);
+        }
+      });
+      return out;
+    }
+
+    function starString(n){
+      return '★'.repeat(n) + '☆'.repeat(5-n);
+    }
+
+    function renderChips(f, total){
+      const list = [];
+      if(f.q) list.push({label:`Búsqueda: “${f.q}”`});
+      if(f.cat !== 'all') list.push({label:`${f.cat}`});
+      if(f.license !== 'all') list.push({label:`Licencia: ${f.license}`});
+      if(f.minrating > 0) list.push({label:`Ranking: ${f.minrating}+`});
+      list.push({label:`Resultados: ${total}`});
+      chips.innerHTML = list.map(c => `<span class="chip">${c.label}</span>`).join('');
+    }
+
+    function render(){
+      const f = getFilters();
+      const items = applyFilters(data, f);
+      count.textContent = items.length === 1 ? "1 resultado" : items.length + " resultados";
+      renderChips(f, items.length);
+      grid.innerHTML = items.map(it => `
+        <article class="card">
+          <h3>${it.name}</h3>
+          <div class="meta">
+            <span class="pill">${it.category}</span>
+            <span class="pill">${it.license}</span>
+            <span class="pill rating" title="${it.rating} de 5">${starString(it.rating)} ${it.rating}/5</span>
+          </div>
+          <p class="purpose">${it.purpose}</p>
+          <div class="actions">
+            <a class="btn" href="${it.url}" target="_blank" rel="noopener">Abrir sitio</a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // inicial
+    render();
+  </script>
+</body>
+</html>
